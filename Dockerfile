@@ -1,5 +1,5 @@
 # Stage 1 - Restore .NET Project
-FROM mcr.microsoft.com/dotnet/sdk:5.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /source
 
 COPY ./*.sln ./
@@ -18,7 +18,7 @@ RUN dotnet publish --output /app/ --configuration Release --no-restore --no-buil
 
 
 # Stage 2 - Runtime
-FROM mcr.microsoft.com/dotnet/aspnet:5.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
 COPY --from=build /app .
 ENTRYPOINT ["dotnet", "Website.dll"]

@@ -1,0 +1,109 @@
+@page "/landing/user-tracker"
+@using Website.Pages.landing.Components
+@attribute [Page]
+@attribute [PageMetadata(Title = "UserTracker", Order = -1, InNavigation = false)]
+@inherits PageMetadataBase
+
+<PageTitle>
+    @Localizer["EventHorizon - UserTracker"]
+</PageTitle>
+
+<MudText Typo="Typo.h1">@Localizer["UserTracker"]</MudText>
+<MudText>
+    @Localizer["Know when your community goes live. EventHorizon UserTracker tracks the Twitch streamers you care about and announces them on Discord the moment they go live, with their game, title, and viewer count."]
+</MudText>
+
+<a href="https://downloads.ehzgames.studio/download/user-tracker/EventHorizon.UserTracker.Desktop.x64.appinstaller?utm_source=website&utm_medium=landing_page"
+    target="_blank"
+    download="EventHorizon.UserTracker.appinstaller">
+    <MudButton Variant="Variant.Filled" Color="Color.Primary">
+        @Localizer["Download on Windows (64-bit)"]
+    </MudButton>
+</a>
+
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Core Features"]</MudText>
+    <div class="section core-features__grid">
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Track Streamers"]</MudText>
+                <MudText Align="Align.Center">
+                    @Localizer["Add users by Twitch display name and see live status, game, title, and viewers at a glance."]
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Announce on Discord"]</MudText>
+                <MudText Align="Align.Center">
+                    @Localizer["Pick one or more Discord channels and post a go-live message automatically."]
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Simple Setup"]</MudText>
+                <MudText Align="Align.Center">
+                    @Localizer["Device-code Twitch login with no client secret or redirect URL. Secrets are encrypted for your Windows account."]
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+    </div>
+</div>
+
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Screenshots"]</MudText>
+    <MudText>
+        @Localizer["Check out some screenshots of EventHorizon UserTracker."]
+    </MudText>
+    <div class="section screenshots__grid">
+        <ScreenshotCard Title="@Localizer["Home"]"
+            ImageUrl="/images/UserTracker/usertracker-desktop-twitch-ready.png"
+            AltText="@Localizer["Shows the UserTracker home page with Twitch, Discord, and tracked user sections."]" />
+        <ScreenshotCard Title="@Localizer["First Run"]"
+            ImageUrl="/images/UserTracker/usertracker-desktop-first-run.png"
+            AltText="@Localizer["Shows the UserTracker first run with the Twitch Client ID prompt."]" />
+        <ScreenshotCard Title="@Localizer["Discord Setup"]"
+            ImageUrl="/images/UserTracker/usertracker-desktop-discord-setup.png"
+            AltText="@Localizer["Shows the UserTracker Discord Setup page with the bot token entry."]" />
+    </div>
+</div>
+
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Download EventHorizon UserTracker"]</MudText>
+    <MudText>
+        @Localizer["EventHorizon UserTracker Desktop is available for Windows. Download it now and be running in minutes!"]
+    </MudText>
+    <div>
+        <a href="https://downloads.ehzgames.studio/download/user-tracker/EventHorizon.UserTracker.Desktop.x64.appinstaller?utm_source=website&utm_medium=landing_page" target="_blank" download="EventHorizon.UserTracker.appinstaller">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary">
+                @Localizer["Download on Windows (64-bit)"]
+            </MudButton>
+        </a>
+        <a href="https://downloads.ehzgames.studio/download/user-tracker/EventHorizon.UserTracker.Desktop.x64.exe?utm_source=website&utm_medium=landing_page" target="_blank" download="EventHorizon.UserTracker.exe">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary">
+                @Localizer["Download Installer (.exe, 64-bit)"]
+            </MudButton>
+        </a>
+    </div>
+</div>
+
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Need Support?"]</MudText>
+    <MudText>
+        @Localizer["If you have any questions or need help with EventHorizon UserTracker, please contact us."]
+    </MudText>
+    <MudText>
+        <a href="mailto:mail+user_tracker@ehzgames.studio">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary">
+                @Localizer["Contact Support"]
+            </MudButton>
+        </a>
+    </MudText>
+    <MudText>
+        @Localizer["You can also contact me on BlueSky at"]
+        <MudButton href="https://bsky.app/profile/codyanhorn.tech" Target="_blank">
+            @Localizer["Cody Merritt Anhorn"]
+        </MudButton>
+    </MudText>
+</div>

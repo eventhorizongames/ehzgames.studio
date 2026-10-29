@@ -1,0 +1,151 @@
+@page "/landing/story"
+@using Website.Pages.landing.Components
+@attribute [Page]
+@attribute [PageMetadata(Title = "Story", Order = -1, InNavigation = false)]
+@inherits PageMetadataBase
+
+<PageTitle>
+    @Localizer["EventHorizon - Story"]
+</PageTitle>
+
+<MudText Typo="Typo.h1">@Localizer["Story"]</MudText>
+<MudText>
+    @Localizer["Interactive AI stories, in the browser or on your desktop. EventHorizon Story turns a prompt into a branching story, bringing GPT conversations, an interactive story generator, summaries, and import/export into one focused interface."]
+</MudText>
+
+<a href="https://downloads.ehzgames.studio/download/story/EventHorizon.Story.Desktop.x64.appinstaller?utm_source=website&utm_medium=landing_page"
+    target="_blank"
+    download="EventHorizon.Story.appinstaller">
+    <MudButton Variant="Variant.Filled" Color="Color.Primary">
+        @Localizer["Download on Windows (64-bit)"]
+    </MudButton>
+</a>
+
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Core Features"]</MudText>
+    <div class="section core-features__grid">
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Story Generator"]</MudText>
+                <MudText Align="Align.Center">
+                    @Localizer["Start a story in one click and steer every turn with your own actions."]
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Shape the World"]</MudText>
+                <MudText Align="Align.Center">
+                    @Localizer["Use Story Context and per-story Settings to keep characters, tone, and rules consistent."]
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["GPT Conversations"]</MudText>
+                <MudText Align="Align.Center">
+                    @Localizer["Chat with the configured model, then convert any conversation into a story."]
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Import and Export"]</MudText>
+                <MudText Align="Align.Center">
+                    @Localizer["Review JSON before you import, and share a story start with Export Seed."]
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Your Stories, Your Folder"]</MudText>
+                <MudText Align="Align.Center">
+                    @Localizer["Story Desktop keeps conversations, stories, and generated files in a local workspace folder you own."]
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Protected Secrets"]</MudText>
+                <MudText Align="Align.Center">
+                    @Localizer["Your API token is encrypted for your Windows account and never shown again after save."]
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+    </div>
+</div>
+
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Screenshots"]</MudText>
+    <MudText>
+        @Localizer["Check out some screenshots of EventHorizon Story."]
+    </MudText>
+    <div class="section screenshots__grid">
+        <ScreenshotCard Title="@Localizer["Home"]"
+            ImageUrl="/images/Story/story-desktop-home.png"
+            AltText="@Localizer["Shows the Story home page with GPT connection, conversation, and story mode status, and quick actions."]" />
+        <ScreenshotCard Title="@Localizer["New Story"]"
+            ImageUrl="/images/Story/story-application-new-story.png"
+            AltText="@Localizer["Shows the Story Generator with a new story and the What do you do action composer."]" />
+        <ScreenshotCard Title="@Localizer["Story Generator"]"
+            ImageUrl="/images/Story/story-desktop-story-generator.png"
+            AltText="@Localizer["Shows the Story Generator with the story list and the option to convert from a conversation."]" />
+        <ScreenshotCard Title="@Localizer["GPT Conversations"]"
+            ImageUrl="/images/Story/story-application-conversations.png"
+            AltText="@Localizer["Shows the GPT conversation list with New Conversation and Import / Export buttons."]" />
+        <ScreenshotCard Title="@Localizer["Import / Export"]"
+            ImageUrl="/images/Story/story-application-import-export.png"
+            AltText="@Localizer["Shows the Import / Export dialog with a JSON payload to review before import."]" />
+        <ScreenshotCard Title="@Localizer["Desktop Settings"]"
+            ImageUrl="/images/Story/story-desktop-settings.png"
+            AltText="@Localizer["Shows the Story Desktop settings with GPT settings and workspace controls."]" />
+        <ScreenshotCard Title="@Localizer["Storage Settings"]"
+            ImageUrl="/images/Story/story-desktop-settings-lower.png"
+            AltText="@Localizer["Shows the File System and Persistence settings of Story Desktop."]" />
+        <ScreenshotCard Title="@Localizer["Web Settings"]"
+            ImageUrl="/images/Story/story-application-settings.png"
+            AltText="@Localizer["Shows the Story web settings with GPT, File System, and Persistence configuration."]" />
+        <ScreenshotCard Title="@Localizer["Web Login"]"
+            ImageUrl="/images/Story/story-application-login.png"
+            AltText="@Localizer["Shows the Story web login page with a secret code field."]" />
+    </div>
+</div>
+
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Download EventHorizon Story"]</MudText>
+    <MudText>
+        @Localizer["EventHorizon Story Desktop is available for Windows. Download it now, pick a workspace folder, and start writing your next chapter!"]
+    </MudText>
+    <div>
+        <a href="https://downloads.ehzgames.studio/download/story/EventHorizon.Story.Desktop.x64.appinstaller?utm_source=website&utm_medium=landing_page" target="_blank" download="EventHorizon.Story.appinstaller">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary">
+                @Localizer["Download on Windows (64-bit)"]
+            </MudButton>
+        </a>
+        <a href="https://downloads.ehzgames.studio/download/story/EventHorizon.Story.Desktop.x64.exe?utm_source=website&utm_medium=landing_page" target="_blank" download="EventHorizon.Story.exe">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary">
+                @Localizer["Download Installer (.exe, 64-bit)"]
+            </MudButton>
+        </a>
+    </div>
+</div>
+
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Need Support?"]</MudText>
+    <MudText>
+        @Localizer["If you have any questions or need help with EventHorizon Story, please contact us."]
+    </MudText>
+    <MudText>
+        <a href="mailto:mail+story@ehzgames.studio">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary">
+                @Localizer["Contact Support"]
+            </MudButton>
+        </a>
+    </MudText>
+    <MudText>
+        @Localizer["You can also contact me on BlueSky at"]
+        <MudButton href="https://bsky.app/profile/codyanhorn.tech" Target="_blank">
+            @Localizer["Cody Merritt Anhorn"]
+        </MudButton>
+    </MudText>
+</div>

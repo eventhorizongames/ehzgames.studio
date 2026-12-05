@@ -9,6 +9,7 @@ public interface PageNavigation
     string Title { get; }
     string Route { get; }
     bool IsFolder { get; }
+    bool IsExpanded { get; }
     IEnumerable<PageNavigation> Children { get; }
     IEnumerable<PageNavigation> Flatten();
 }

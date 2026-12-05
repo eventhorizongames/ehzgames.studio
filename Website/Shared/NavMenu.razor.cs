@@ -64,7 +64,8 @@ public partial class NavMenu : ComponentBase, IDisposable
                     )
                     .ToList() ?? [],
             IsExpanded =
-                GetExistingValueOrDefault(existingTreeView?.Children ?? [], model.Id)
+                model.IsExpanded
+                || GetExistingValueOrDefault(existingTreeView?.Children ?? [], model.Id)
                 || GetExistingValueOrDefault(expandedList, model.Id),
         };
     }

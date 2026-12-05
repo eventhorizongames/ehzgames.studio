@@ -20,7 +20,7 @@ public class StandardPageMetadataRepository : PageMetadataRepository
         _map = GenerateListOfPageMetadata(settings);
         _nav = BuildPageNavigation(
             _map.Where(a => a.Value.InNavigation).ToDictionary(),
-            settings.FolderOrders
+            settings
         );
     }
 
@@ -123,7 +123,7 @@ public class StandardPageMetadataRepository : PageMetadataRepository
 
     private static PageNavigationModel BuildPageNavigation(
         IDictionary<string, PageMetadataModel> pageList,
-        IDictionary<string, float> folderOrders
+        PageMetadataSettings settings
     )
     {
         var pathList = pageList.Keys;
@@ -137,7 +137,7 @@ public class StandardPageMetadataRepository : PageMetadataRepository
 
         foreach (var path in pathList)
         {
-            AddNavigationModelToNode(pageList, root, path, folderOrders);
+            AddNavigationModelToNode(pageList, root, path, settings);
         }
         root.ChildrenAsList =
             root.ChildrenAsList?.OrderBy(a => a.Order)
@@ -152,7 +152,7 @@ public class StandardPageMetadataRepository : PageMetadataRepository
         IDictionary<string, PageMetadataModel> pageList,
         PageNavigationModel root,
         string path,
-        IDictionary<string, float> folderOrders
+        PageMetadataSettings settings
     )
     {
         var splitPath = path.Split("/", StringSplitOptions.RemoveEmptyEntries).ToList();
@@ -189,6 +189,15 @@ public class StandardPageMetadataRepository : PageMetadataRepository
                 };
                 // Set Parent to Folder
                 newParent.IsFolder = true;
+                if (settings.FolderOrders.TryGetValue(newParentPath, out var folderOrder))
+                {
+                    newParent.Order = folderOrder;
+                }
+                if (settings.FolderTitles.TryGetValue(newParentPath, out var folderTitle))
+                {
+                    newParent.Title = folderTitle;
+                }
+                newParent.IsExpanded = settings.ExpandedFolders.Contains(newParentPath);
                 newParent.Route = string.Empty;
                 newParent.ChildrenAsList = [newParentAsNode];
             }
@@ -197,9 +206,14 @@ public class StandardPageMetadataRepository : PageMetadataRepository
                 newParent = new PageNavigationModel
                 {
                     Id = newParentPath,
-                    Order = folderOrders.TryGetValue(newParentPath, out var order) ? order : 0,
-                    Title = newParentPath,
+                    Order = settings.FolderOrders.TryGetValue(newParentPath, out var order)
+                        ? order
+                        : 0,
+                    Title = settings.FolderTitles.TryGetValue(newParentPath, out var title)
+                        ? title
+                        : newParentPath,
                     IsFolder = true,
+                    IsExpanded = settings.ExpandedFolders.Contains(newParentPath),
                     ChildrenAsList = [],
                 };
 

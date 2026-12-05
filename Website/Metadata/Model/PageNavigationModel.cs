@@ -10,6 +10,7 @@ public class PageNavigationModel : PageNavigation
     public string Title { get; set; } = string.Empty;
     public string Route { get; set; } = string.Empty;
     public bool IsFolder { get; set; }
+    public bool IsExpanded { get; set; }
     public IEnumerable<PageNavigation> Children => ChildrenAsList;
     public List<PageNavigationModel> ChildrenAsList { get; set; } = [];
 

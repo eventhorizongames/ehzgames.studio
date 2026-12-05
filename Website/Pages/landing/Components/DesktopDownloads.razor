@@ -1,0 +1,21 @@
+@inherits PageMetadataBase
+
+<div class="download-actions">
+    <MudButton Href="@AppInstallerUrl" Target="_blank" Variant="Variant.Filled" Color="Color.Primary">
+        @Localizer["Download on Windows (64-bit)"]
+    </MudButton>
+    @if (SetupUrl is not null)
+    {
+        <MudButton Href="@SetupUrl" Target="_blank" Variant="Variant.Filled" Color="Color.Primary">
+            @Localizer["Download Installer (.exe, 64-bit)"]
+        </MudButton>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string AppInstallerUrl { get; set; } = default!;
+
+    [Parameter]
+    public string? SetupUrl { get; set; }
+}

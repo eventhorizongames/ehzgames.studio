@@ -1,0 +1,14 @@
+.download-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.download-actions ::deep a.mud-button-filled-primary {
+    color: white !important;
+    background-color: color-mix(in srgb, var(--mud-palette-primary) 80%, black);
+}
+
+.download-actions ::deep a.mud-button-filled-primary:hover {
+    background-color: color-mix(in srgb, var(--mud-palette-primary) 70%, black);
+}

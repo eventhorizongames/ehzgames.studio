@@ -1,25 +1,20 @@
 @page "/landing/user-tracker"
 @using Website.Pages.landing.Components
 @attribute [Page]
-@attribute [PageMetadata(Title = "UserTracker", Order = -1, InNavigation = false)]
+@attribute [PageMetadata(Title = "User Tracker", Order = -1)]
 @inherits PageMetadataBase
 
 <PageTitle>
-    @Localizer["EventHorizon - UserTracker"]
+    @Localizer["EventHorizon - User Tracker"]
 </PageTitle>
 
-<MudText Typo="Typo.h1">@Localizer["UserTracker"]</MudText>
+<DesktopLanding>
+<MudText Typo="Typo.h1">@Localizer["User Tracker"]</MudText>
 <MudText>
-    @Localizer["Know when your community goes live. EventHorizon UserTracker tracks the Twitch streamers you care about and announces them on Discord the moment they go live, with their game, title, and viewer count."]
+    @Localizer["Know when your community goes live. EventHorizon User Tracker monitors your Twitch list and posts go-live announcements to the Discord channels you select."]
 </MudText>
 
-<a href="https://downloads.ehzgames.studio/download/usertracker-desktop/EventHorizon.UserTracker.Desktop.x64.appinstaller?utm_source=website&utm_medium=landing_page"
-    target="_blank"
-    download="EventHorizon.UserTracker.appinstaller">
-    <MudButton Variant="Variant.Filled" Color="Color.Primary">
-        @Localizer["Download on Windows (64-bit)"]
-    </MudButton>
-</a>
+<DesktopDownloads AppInstallerUrl="@AppInstallerUrl" />
 
 <div class="section">
     <MudText Typo="Typo.h2">@Localizer["Core Features"]</MudText>
@@ -28,7 +23,7 @@
             <MudCardContent>
                 <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Track Streamers"]</MudText>
                 <MudText Align="Align.Center">
-                    @Localizer["Add users by Twitch display name and see live status, game, title, and viewers at a glance."]
+                    @Localizer["Add users by Twitch display name. Check whether they are live, what they are playing, the stream title, the viewer count, and when the app last checked. Remove users you no longer want to track."]
                 </MudText>
             </MudCardContent>
         </MudCard>
@@ -36,7 +31,31 @@
             <MudCardContent>
                 <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Announce on Discord"]</MudText>
                 <MudText Align="Align.Center">
-                    @Localizer["Pick one or more Discord channels and post a go-live message automatically."]
+                    @Localizer["Choose one or more Discord channels for automatic go-live messages. Send a test message to a selected channel to check that the bot can post there."]
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Test Go-Live Alerts"]</MudText>
+                <MudText Align="Align.Center">
+                    @Localizer["Use Trigger Go Live on a tracked user to send a go-live message now. Check your Discord message before the stream starts."]
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Workspace and Logs"]</MudText>
+                <MudText Align="Align.Center">
+                    @Localizer["Keep your data in a workspace folder you choose. The app keeps one log file each day for 7 days. Open the log folder from Discord Setup."]
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Light and Dark Themes"]</MudText>
+                <MudText Align="Align.Center">
+                    @Localizer["Select the Light, Dark, or System theme from the top bar."]
                 </MudText>
             </MudCardContent>
         </MudCard>
@@ -54,44 +73,34 @@
 <div class="section">
     <MudText Typo="Typo.h2">@Localizer["Screenshots"]</MudText>
     <MudText>
-        @Localizer["Check out some screenshots of EventHorizon UserTracker."]
+        @Localizer["These screenshots show the Windows desktop app in the Dark theme with Twitch and Discord connected."]
     </MudText>
     <div class="section screenshots__grid">
-        <ScreenshotCard Title="@Localizer["Home"]"
-            ImageUrl="/images/UserTracker/usertracker-desktop-twitch-ready.png"
-            AltText="@Localizer["Shows the UserTracker home page with Twitch, Discord, and tracked user sections."]" />
-        <ScreenshotCard Title="@Localizer["First Run"]"
-            ImageUrl="/images/UserTracker/usertracker-desktop-first-run.png"
-            AltText="@Localizer["Shows the UserTracker first run with the Twitch Client ID prompt."]" />
+        <ScreenshotCard Title="@Localizer["Tracked Users"]"
+            ImageUrl="/images/UserTracker/usertracker-desktop-home.png"
+            AltText="@Localizer["Shows the home page with Twitch and Discord connected, the client selector, and a tracked user with status, game, title, viewers, and last checked time."]" />
         <ScreenshotCard Title="@Localizer["Discord Setup"]"
             ImageUrl="/images/UserTracker/usertracker-desktop-discord-setup.png"
-            AltText="@Localizer["Shows the UserTracker Discord Setup page with the bot token entry."]" />
+            AltText="@Localizer["Shows the Discord Setup page with the connected bot, the change and remove bot token buttons, the workspace folder, and the log folder."]" />
+        <ScreenshotCard Title="@Localizer["Channels and Test Message"]"
+            ImageUrl="/images/UserTracker/usertracker-desktop-discord-channels.png"
+            AltText="@Localizer["Shows the Discord servers and the channels selected for go-live messages, with a form to send a test message."]" />
     </div>
 </div>
 
 <div class="section">
-    <MudText Typo="Typo.h2">@Localizer["Download EventHorizon UserTracker"]</MudText>
+    <MudText Typo="Typo.h2">@Localizer["Download EventHorizon User Tracker"]</MudText>
     <MudText>
-        @Localizer["EventHorizon UserTracker Desktop is available for Windows. Download it now and be running in minutes!"]
+        @Localizer["EventHorizon User Tracker Desktop is available for Windows. Download it now and be running in minutes!"]
     </MudText>
-    <div>
-        <a href="https://downloads.ehzgames.studio/download/usertracker-desktop/EventHorizon.UserTracker.Desktop.x64.appinstaller?utm_source=website&utm_medium=landing_page" target="_blank" download="EventHorizon.UserTracker.appinstaller">
-            <MudButton Variant="Variant.Filled" Color="Color.Primary">
-                @Localizer["Download on Windows (64-bit)"]
-            </MudButton>
-        </a>
-        <a href="https://downloads.ehzgames.studio/download/usertracker-desktop/EventHorizon.UserTracker.Desktop.x64.exe?utm_source=website&utm_medium=landing_page" target="_blank" download="EventHorizon.UserTracker.exe">
-            <MudButton Variant="Variant.Filled" Color="Color.Primary">
-                @Localizer["Download Installer (.exe, 64-bit)"]
-            </MudButton>
-        </a>
-    </div>
+    <DesktopDownloads AppInstallerUrl="@AppInstallerUrl"
+        SetupUrl="https://downloads.ehzgames.studio/download/usertracker-desktop/EventHorizon.UserTracker.Desktop.Setup.x64.exe?utm_source=website&amp;utm_medium=landing_page" />
 </div>
 
 <div class="section">
     <MudText Typo="Typo.h2">@Localizer["Need Support?"]</MudText>
     <MudText>
-        @Localizer["If you have any questions or need help with EventHorizon UserTracker, please contact us."]
+        @Localizer["If you have any questions or need help with EventHorizon User Tracker, please contact us."]
     </MudText>
     <MudText>
         <a href="mailto:mail+user_tracker@ehzgames.studio">
@@ -107,3 +116,8 @@
         </MudButton>
     </MudText>
 </div>
+</DesktopLanding>
+
+@code {
+    private const string AppInstallerUrl = "https://downloads.ehzgames.studio/download/usertracker-desktop/EventHorizon.UserTracker.Desktop.x64.appinstaller?utm_source=website&utm_medium=landing_page";
+}

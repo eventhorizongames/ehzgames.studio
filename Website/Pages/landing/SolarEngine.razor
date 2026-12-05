@@ -1,0 +1,80 @@
+@page "/landing/solar-engine"
+@using Website.Pages.landing.Components
+@attribute [Page]
+@attribute [PageMetadata(Title = "Solar Engine", Order = -1)]
+@inherits PageMetadataBase
+
+<PageTitle>@Localizer["EventHorizon - Solar Engine"]</PageTitle>
+
+<DesktopLanding>
+<MudText Typo="Typo.h1">@Localizer["Solar Engine"]</MudText>
+<MudText>@Localizer["Create a world, start a session, and explore your story with Solar Engine."]</MudText>
+<DesktopDownloads AppInstallerUrl="@AppInstallerUrl" />
+
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Core Features"]</MudText>
+    <div class="section core-features__grid">
+        <MudCard Outlined="true"><MudCardContent>
+            <MudText Typo="Typo.h4">@Localizer["World Builder"]</MudText>
+            <MudText>@Localizer["Build a world with regions, locations, characters, and items. Set a starting location and choose a writing style for the narration."]</MudText>
+        </MudCardContent></MudCard>
+        <MudCard Outlined="true"><MudCardContent>
+            <MudText Typo="Typo.h4">@Localizer["Play Sessions"]</MudText>
+            <MudText>@Localizer["Start or resume a session. Check the map and review what happened in the turn inspector. Turn on Read Aloud when a speech service is available."]</MudText>
+        </MudCardContent></MudCard>
+        <MudCard Outlined="true"><MudCardContent>
+            <MudText Typo="Typo.h4">@Localizer["Quests and Characters"]</MudText>
+            <MudText>@Localizer["Build quests for your world. In play, review quest progress and look up the characters you meet."]</MudText>
+        </MudCardContent></MudCard>
+        <MudCard Outlined="true"><MudCardContent>
+            <MudText Typo="Typo.h4">@Localizer["Character Progression"]</MudText>
+            <MudText>@Localizer["Assign attributes at character creation. After you begin, check stats, equipment, inventory, and ability progression on the character sheet."]</MudText>
+        </MudCardContent></MudCard>
+        <MudCard Outlined="true"><MudCardContent>
+            <MudText Typo="Typo.h4">@Localizer["Import and Export"]</MudText>
+            <MudText>@Localizer["Import a world from a JSON file or export one to share. Start a new session from a world in your library."]</MudText>
+        </MudCardContent></MudCard>
+    </div>
+</div>
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Screenshots"]</MudText>
+    <MudText>@Localizer["These screenshots show the Windows desktop app in the Dark theme with the Northern Kingdom sample world."]</MudText>
+    <div class="section screenshots__grid">
+        <ScreenshotCard Title="@Localizer["Worlds"]"
+            ImageUrl="/images/SolarEngine/solar-desktop-worlds.png"
+            AltText="@Localizer["Shows the Worlds page with the Northern Kingdom card, its location and NPC counts, and the Start session, World Builder, and Export actions."]" />
+        <ScreenshotCard Title="@Localizer["World Settings"]"
+            ImageUrl="/images/SolarEngine/solar-desktop-world-settings.png"
+            AltText="@Localizer["Shows the world settings with the name, start location, camp location, description, and writing style."]" />
+        <ScreenshotCard Title="@Localizer["World Builder"]"
+            ImageUrl="/images/SolarEngine/solar-desktop-world-builder.png"
+            AltText="@Localizer["Shows the Garron's Forge location with its region, description, exits, NPCs, and lore tags."]" />
+        <ScreenshotCard Title="@Localizer["NPC Editor"]"
+            ImageUrl="/images/SolarEngine/solar-desktop-npc.png"
+            AltText="@Localizer["Shows the Alpha Wolf NPC with occupation, personality, voice controls, home location, start relationship, and difficulty."]" />
+        <ScreenshotCard Title="@Localizer["Quest Editor"]"
+            ImageUrl="/images/SolarEngine/solar-desktop-quest.png"
+            AltText="@Localizer["Shows the Wolf Trouble side quest with its description, giver, prerequisites, branch option, and objectives."]" />
+        <ScreenshotCard Title="@Localizer["Combat Rules"]"
+            ImageUrl="/images/SolarEngine/solar-desktop-combat-rules.png"
+            AltText="@Localizer["Shows the combat rules and ability trees editor with the Ability trees and Resources and level rewards tabs, the Spells and Sword Arts trees, and the node inspector."]" />
+        <ScreenshotCard Title="@Localizer["Create a Character"]"
+            ImageUrl="/images/SolarEngine/solar-desktop-create-character.png"
+            AltText="@Localizer["Shows character creation with identity, attribute points, derived health and mana, and the starting kit."]" />
+    </div>
+</div>
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Download EventHorizon Solar Engine"]</MudText>
+    <MudText>@Localizer["Choose a local workspace and configure an OpenAI-compatible text service. Then start with the included Northern Kingdom world or build your own."]</MudText>
+    <DesktopDownloads AppInstallerUrl="@AppInstallerUrl"
+        SetupUrl="https://downloads.ehzgames.studio/download/solar-desktop/EventHorizon.Solar.Desktop.Setup.x64.exe?utm_source=website&amp;utm_medium=landing_page" />
+</div>
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Need Support?"]</MudText>
+    <MudText><a href="mailto:mail@ehzgames.studio">@Localizer["Contact support"]</a></MudText>
+</div>
+</DesktopLanding>
+
+@code {
+    private const string AppInstallerUrl = "https://downloads.ehzgames.studio/download/solar-desktop/EventHorizon.Solar.Desktop.x64.appinstaller?utm_source=website&utm_medium=landing_page";
+}

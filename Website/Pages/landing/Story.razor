@@ -1,34 +1,50 @@
 @page "/landing/story"
 @using Website.Pages.landing.Components
 @attribute [Page]
-@attribute [PageMetadata(Title = "Story", Order = -1, InNavigation = false)]
+@attribute [PageMetadata(Title = "Story", Order = -1)]
 @inherits PageMetadataBase
 
 <PageTitle>
     @Localizer["EventHorizon - Story"]
 </PageTitle>
 
+<DesktopLanding>
 <MudText Typo="Typo.h1">@Localizer["Story"]</MudText>
-<MudText>
-    @Localizer["Interactive AI stories, in the browser or on your desktop. EventHorizon Story turns a prompt into a branching story, bringing GPT conversations, an interactive story generator, summaries, and import/export into one focused interface."]
-</MudText>
-
-<a href="https://downloads.ehzgames.studio/download/story-desktop/EventHorizon.Story.Desktop.x64.appinstaller?utm_source=website&utm_medium=landing_page"
-    target="_blank"
-    download="EventHorizon.Story.appinstaller">
-    <MudButton Variant="Variant.Filled" Color="Color.Primary">
-        @Localizer["Download on Windows (64-bit)"]
-    </MudButton>
-</a>
+<MudText>@Localizer["Start with a prompt or turn a conversation into a story. Decide what happens next while your configured AI model continues the scene."]</MudText>
+<DesktopDownloads AppInstallerUrl="@AppInstallerUrl" />
 
 <div class="section">
     <MudText Typo="Typo.h2">@Localizer["Core Features"]</MudText>
     <div class="section core-features__grid">
         <MudCard Outlined="true">
             <MudCardContent>
-                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Story Generator"]</MudText>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Story Workspace"]</MudText>
                 <MudText Align="Align.Center">
-                    @Localizer["Start a story in one click and steer every turn with your own actions."]
+                    @Localizer["Write stories and chat in one three-panel workspace. Search, filter, and sort your stories and chats. Select a numbered choice or write your own action to continue the scene."]
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Story and Conversation Modes"]</MudText>
+                <MudText Align="Align.Center">
+                    @Localizer["Switch each message between Story mode and Conversation mode. Conversation mode keeps the context and history but pauses story automation. Use Focus mode to hide the side panel."]
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Memory and Summaries"]</MudText>
+                <MudText Align="Align.Center">
+                    @Localizer["See how many messages your summaries cover. Read the summary history, summarize now, or send the full history instead of summaries."]
+                </MudText>
+            </MudCardContent>
+        </MudCard>
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Clone and Branch"]</MudText>
+                <MudText Align="Align.Center">
+                    @Localizer["Rename, clone, or branch a story from the latest message. Copy, narrate, clone, branch, or delete a single message, and create image prompts from a scene."]
                 </MudText>
             </MudCardContent>
         </MudCard>
@@ -36,7 +52,7 @@
             <MudCardContent>
                 <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Shape the World"]</MudText>
                 <MudText Align="Align.Center">
-                    @Localizer["Use Story Context and per-story Settings to keep characters, tone, and rules consistent."]
+                    @Localizer["Edit the context for each story to keep characters, tone, and rules consistent. Set the style and output, continue after narration, and the choice timeout in Story settings."]
                 </MudText>
             </MudCardContent>
         </MudCard>
@@ -44,7 +60,7 @@
             <MudCardContent>
                 <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["GPT Conversations"]</MudText>
                 <MudText Align="Align.Center">
-                    @Localizer["Chat with the configured model, then convert any conversation into a story."]
+                    @Localizer["Start a chat with your configured model, return to earlier conversations, and use a conversation as the starting point for a story."]
                 </MudText>
             </MudCardContent>
         </MudCard>
@@ -52,7 +68,7 @@
             <MudCardContent>
                 <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Import and Export"]</MudText>
                 <MudText Align="Align.Center">
-                    @Localizer["Review JSON before you import, and share a story start with Export Seed."]
+                    @Localizer["Review JSON before import. Export a conversation with its messages, system message, summary history, summary template, and story settings. Share a reusable story seed without overwriting existing records on import."]
                 </MudText>
             </MudCardContent>
         </MudCard>
@@ -78,56 +94,49 @@
 <div class="section">
     <MudText Typo="Typo.h2">@Localizer["Screenshots"]</MudText>
     <MudText>
-        @Localizer["Check out some screenshots of EventHorizon Story."]
+        @Localizer["These screenshots show the Windows desktop app in the Dark theme with sample stories and chats."]
     </MudText>
     <div class="section screenshots__grid">
         <ScreenshotCard Title="@Localizer["Home"]"
             ImageUrl="/images/Story/story-desktop-home.png"
-            AltText="@Localizer["Shows the Story home page with GPT connection, conversation, and story mode status, and quick actions."]" />
-        <ScreenshotCard Title="@Localizer["New Story"]"
-            ImageUrl="/images/Story/story-application-new-story.png"
-            AltText="@Localizer["Shows the Story Generator with a new story and the What do you do action composer."]" />
-        <ScreenshotCard Title="@Localizer["Story Generator"]"
-            ImageUrl="/images/Story/story-desktop-story-generator.png"
-            AltText="@Localizer["Shows the Story Generator with the story list and the option to convert from a conversation."]" />
-        <ScreenshotCard Title="@Localizer["GPT Conversations"]"
-            ImageUrl="/images/Story/story-application-conversations.png"
-            AltText="@Localizer["Shows the GPT conversation list with New Conversation and Import / Export buttons."]" />
+            AltText="@Localizer["Shows the Story home page with GPT connection, conversation, and story mode status, quick actions, and recent conversations."]" />
+        <ScreenshotCard Title="@Localizer["Story Workspace"]"
+            ImageUrl="/images/Story/story-desktop-workspace.png"
+            AltText="@Localizer["Shows the three-panel Story Workspace with the story list, the story transcript and composer, and the Context, Story settings, Memory, and Tools panel."]" />
+        <ScreenshotCard Title="@Localizer["Choices"]"
+            ImageUrl="/images/Story/story-desktop-choices.png"
+            AltText="@Localizer["Shows four numbered choices for the next step below the latest scene, with a field to write your own action."]" />
+        <ScreenshotCard Title="@Localizer["Conversation Mode"]"
+            ImageUrl="/images/Story/story-desktop-conversation.png"
+            AltText="@Localizer["Shows a chat in Conversation mode with point-of-view buttons for each character and paused story automation."]" />
+        <ScreenshotCard Title="@Localizer["Focus Mode"]"
+            ImageUrl="/images/Story/story-desktop-focus.png"
+            AltText="@Localizer["Shows Focus mode, which hides the side panel to give the transcript more space."]" />
+        <ScreenshotCard Title="@Localizer["Edit Context"]"
+            ImageUrl="/images/Story/story-desktop-context.png"
+            AltText="@Localizer["Shows the Edit context dialog with the system message for the story."]" />
+        <ScreenshotCard Title="@Localizer["Story Settings"]"
+            ImageUrl="/images/Story/story-desktop-story-settings.png"
+            AltText="@Localizer["Shows the Story settings dialog with style and output, continue after narration, choice timeout action and seconds, and the full history option."]" />
+        <ScreenshotCard Title="@Localizer["Memory and Summaries"]"
+            ImageUrl="/images/Story/story-desktop-summaries.png"
+            AltText="@Localizer["Shows the Memory and summaries dialog with summary coverage, the summary history, and the Summarize now button."]" />
+        <ScreenshotCard Title="@Localizer["Story Tools"]"
+            ImageUrl="/images/Story/story-desktop-menu.png"
+            AltText="@Localizer["Shows the story menu with rename, clone, branch from the latest message, import and export, export history text, and export story seed."]" />
         <ScreenshotCard Title="@Localizer["Import / Export"]"
-            ImageUrl="/images/Story/story-application-import-export.png"
-            AltText="@Localizer["Shows the Import / Export dialog with a JSON payload to review before import."]" />
-        <ScreenshotCard Title="@Localizer["Desktop Settings"]"
-            ImageUrl="/images/Story/story-desktop-settings.png"
-            AltText="@Localizer["Shows the Story Desktop settings with GPT settings and workspace controls."]" />
-        <ScreenshotCard Title="@Localizer["Storage Settings"]"
-            ImageUrl="/images/Story/story-desktop-settings-lower.png"
-            AltText="@Localizer["Shows the File System and Persistence settings of Story Desktop."]" />
-        <ScreenshotCard Title="@Localizer["Web Settings"]"
-            ImageUrl="/images/Story/story-application-settings.png"
-            AltText="@Localizer["Shows the Story web settings with GPT, File System, and Persistence configuration."]" />
-        <ScreenshotCard Title="@Localizer["Web Login"]"
-            ImageUrl="/images/Story/story-application-login.png"
-            AltText="@Localizer["Shows the Story web login page with a secret code field."]" />
+            ImageUrl="/images/Story/story-desktop-import-export.png"
+            AltText="@Localizer["Shows the Import / Export dialog with a JSON field, a file picker, and the Export and Import buttons."]" />
     </div>
 </div>
 
 <div class="section">
     <MudText Typo="Typo.h2">@Localizer["Download EventHorizon Story"]</MudText>
     <MudText>
-        @Localizer["EventHorizon Story Desktop is available for Windows. Download it now, pick a workspace folder, and start writing your next chapter!"]
+        @Localizer["Choose a local workspace and configure an AI text provider. Start a story from a prompt or convert a conversation. Export a seed to share the starting point."]
     </MudText>
-    <div>
-        <a href="https://downloads.ehzgames.studio/download/story-desktop/EventHorizon.Story.Desktop.x64.appinstaller?utm_source=website&utm_medium=landing_page" target="_blank" download="EventHorizon.Story.appinstaller">
-            <MudButton Variant="Variant.Filled" Color="Color.Primary">
-                @Localizer["Download on Windows (64-bit)"]
-            </MudButton>
-        </a>
-        <a href="https://downloads.ehzgames.studio/download/story-desktop/EventHorizon.Story.Desktop.x64.exe?utm_source=website&utm_medium=landing_page" target="_blank" download="EventHorizon.Story.exe">
-            <MudButton Variant="Variant.Filled" Color="Color.Primary">
-                @Localizer["Download Installer (.exe, 64-bit)"]
-            </MudButton>
-        </a>
-    </div>
+    <DesktopDownloads AppInstallerUrl="@AppInstallerUrl"
+        SetupUrl="https://downloads.ehzgames.studio/download/story-desktop/EventHorizon.Story.Desktop.Setup.x64.exe?utm_source=website&amp;utm_medium=landing_page" />
 </div>
 
 <div class="section">
@@ -149,3 +158,8 @@
         </MudButton>
     </MudText>
 </div>
+</DesktopLanding>
+
+@code {
+    private const string AppInstallerUrl = "https://downloads.ehzgames.studio/download/story-desktop/EventHorizon.Story.Desktop.x64.appinstaller?utm_source=website&utm_medium=landing_page";
+}

@@ -1,10 +1,10 @@
-<MudCard Style="cursor: pointer;" Outlined="true" @onclick="HandleShowImageModal">
+<MudCard Outlined="true">
     <MudCardContent>
-        <div class="d-flex flex-column flex-column justify-center">
+        <button type="button" class="screenshot-button" @onclick="HandleShowImageModal">
             <MudImage Alt="@AltText" Src="@ImageUrl" />
-            <MudText Align="@Align.Center" Class="mx-auto">
+            <MudText HtmlTag="span" Align="@Align.Center">
                 @Title
             </MudText>
-        </div>
+        </button>
     </MudCardContent>
 </MudCard>

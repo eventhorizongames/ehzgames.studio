@@ -1,0 +1,22 @@
+.desktop-landing ::deep h1 {
+    font-size: clamp(2rem, 11vw, var(--mud-typography-h1-size));
+    overflow-wrap: anywhere;
+}
+
+.desktop-landing ::deep .section {
+    padding: 1rem 0;
+}
+
+.desktop-landing ::deep .core-features__grid,
+.desktop-landing ::deep .screenshots__grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.desktop-landing ::deep .core-features__grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.desktop-landing ::deep .screenshots__grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+}

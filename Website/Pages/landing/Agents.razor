@@ -1,25 +1,20 @@
 @page "/landing/agents"
 @using Website.Pages.landing.Components
 @attribute [Page]
-@attribute [PageMetadata(Title = "Agents", Order = -1, InNavigation = false)]
+@attribute [PageMetadata(Title = "Agents", Order = -1)]
 @inherits PageMetadataBase
 
 <PageTitle>
     @Localizer["EventHorizon - Agents"]
 </PageTitle>
 
+<DesktopLanding>
 <MudText Typo="Typo.h1">@Localizer["Agents"]</MudText>
 <MudText>
     @Localizer["Your agent workspace, in one place. EventHorizon Agents brings conversations, runtime environments, workspace files, terminals, and Git tools into one interface. Run an agent locally, connect a distributed Worker, or use an External runtime, and stay in control of what the agent can do."]
 </MudText>
 
-<a href="https://downloads.ehzgames.studio/download/agents-desktop/EventHorizon.Agents.Desktop.x64.appinstaller?utm_source=website&utm_medium=landing_page"
-    target="_blank"
-    download="EventHorizon.Agents.appinstaller">
-    <MudButton Variant="Variant.Filled" Color="Color.Primary">
-        @Localizer["Download on Windows (64-bit)"]
-    </MudButton>
-</a>
+<DesktopDownloads AppInstallerUrl="@AppInstallerUrl" />
 
 <div class="section">
     <MudText Typo="Typo.h2">@Localizer["Core Features"]</MudText>
@@ -28,7 +23,7 @@
             <MudCardContent>
                 <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Start with the Right Context"]</MudText>
                 <MudText Align="Align.Center">
-                    @Localizer["Choose your runtime, model, workspace, and reasoning effort, and attach images to your prompt."]
+                    @Localizer["Choose a runtime and workspace, or select a GitHub repository and branch to clone for the session. Save favorite models, set reasoning effort for the next prompt, and attach images when the selected model supports them."]
                 </MudText>
             </MudCardContent>
         </MudCard>
@@ -36,7 +31,7 @@
             <MudCardContent>
                 <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Stay in Control"]</MudText>
                 <MudText Align="Align.Center">
-                    @Localizer["Supervised, Auto-accept edits, and Full access modes decide what the agent can do without asking."]
+                    @Localizer["Choose an access mode to control when the agent asks for approval. Review permission requests and answer agent questions in the session."]
                 </MudText>
             </MudCardContent>
         </MudCard>
@@ -44,7 +39,7 @@
             <MudCardContent>
                 <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Inspect the Workspace"]</MudText>
                 <MudText Align="Align.Center">
-                    @Localizer["Files, Terminal, Git, and Provider panels sit right beside the conversation."]
+                    @Localizer["Browse workspace files, open a terminal, and check provider or MCP server status beside the conversation. Git controls depend on the session workspace."]
                 </MudText>
             </MudCardContent>
         </MudCard>
@@ -52,7 +47,7 @@
             <MudCardContent>
                 <MudText Typo="Typo.h4" Align="Align.Center">@Localizer["Follow the Work"]</MudText>
                 <MudText Align="Align.Center">
-                    @Localizer["Review tool activity, turn details, token usage, and per-turn changes. Export a patch when you need it."]
+                    @Localizer["Search saved sessions and filter by runtime or state. Resume active sessions or open archived conversations as read-only history. Check queued prompts, review changes and token usage by turn, or export a patch."]
                 </MudText>
             </MudCardContent>
         </MudCard>
@@ -78,45 +73,33 @@
 <div class="section">
     <MudText Typo="Typo.h2">@Localizer["Screenshots"]</MudText>
     <MudText>
-        @Localizer["Check out some screenshots of EventHorizon Agents."]
+        @Localizer["These screenshots show the Windows desktop app in the Dark theme with sample data."]
     </MudText>
     <div class="section screenshots__grid">
-        <ScreenshotCard Title="@Localizer["Desktop Home"]"
+        <ScreenshotCard Title="@Localizer["Home"]"
             ImageUrl="/images/Agents/agents-desktop-home.png"
-            AltText="@Localizer["Shows the Agents Desktop home page with the session list and the prompt composer, with the local runtime online."]" />
+            AltText="@Localizer["Shows the Agents Desktop home page with the session list and the prompt composer, with the local environment online."]" />
+        <ScreenshotCard Title="@Localizer["Session"]"
+            ImageUrl="/images/Agents/agents-desktop-session.png"
+            AltText="@Localizer["Shows an open session transcript with the tool calls of the agent and the session details panel."]" />
+        <ScreenshotCard Title="@Localizer["Changes"]"
+            ImageUrl="/images/Agents/agents-desktop-changes.png"
+            AltText="@Localizer["Shows the Change tab with the files that the agent changed, the Export patch button, and the prompt queue."]" />
         <ScreenshotCard Title="@Localizer["New Session"]"
-            ImageUrl="/images/Agents/agents-application-home.png"
-            AltText="@Localizer["Shows the new session page with runtime, model, workspace, and access controls."]" />
+            ImageUrl="/images/Agents/agents-desktop-new-session.png"
+            AltText="@Localizer["Shows the new session composer with a GitHub repository workspace, the branch selection, and suggested prompts."]" />
         <ScreenshotCard Title="@Localizer["Access Modes"]"
-            ImageUrl="/images/Agents/agents-application-access-modes.png"
+            ImageUrl="/images/Agents/agents-desktop-permission-modes.png"
             AltText="@Localizer["Shows the access mode menu with Supervised, Auto-accept edits, and Full access options."]" />
-        <ScreenshotCard Title="@Localizer["Conversation"]"
-            ImageUrl="/images/Agents/agents-application-conversation.png"
-            AltText="@Localizer["Shows a saved conversation beside the session details and the prompt queue."]" />
-        <ScreenshotCard Title="@Localizer["Turn Details"]"
-            ImageUrl="/images/Agents/agents-application-turn-details.png"
-            AltText="@Localizer["Shows the token usage, model, and reasoning effort of one completed turn."]" />
         <ScreenshotCard Title="@Localizer["Environments"]"
-            ImageUrl="/images/Agents/agents-application-environments.png"
-            AltText="@Localizer["Shows the environment catalog with Local, Worker, and External entries."]" />
-        <ScreenshotCard Title="@Localizer["Add Environment"]"
-            ImageUrl="/images/Agents/agents-application-environment-form.png"
-            AltText="@Localizer["Shows the form to add a new environment, with name, kind, model, working directory, and CLI path fields."]" />
-        <ScreenshotCard Title="@Localizer["Desktop Environments"]"
             ImageUrl="/images/Agents/agents-desktop-environments.png"
-            AltText="@Localizer["Shows the built-in Local environment in the Agents Desktop settings."]" />
-        <ScreenshotCard Title="@Localizer["Provider"]"
-            ImageUrl="/images/Agents/agents-application-provider.png"
-            AltText="@Localizer["Shows the Provider panel with connection, authentication, version, and model details."]" />
-        <ScreenshotCard Title="@Localizer["Terminal"]"
-            ImageUrl="/images/Agents/agents-application-terminal.png"
-            AltText="@Localizer["Shows the Terminal panel with connect, disconnect, and reconnect controls."]" />
-        <ScreenshotCard Title="@Localizer["Files"]"
-            ImageUrl="/images/Agents/agents-application-files.png"
-            AltText="@Localizer["Shows the Files panel with a name filter."]" />
-        <ScreenshotCard Title="@Localizer["Git"]"
-            ImageUrl="/images/Agents/agents-application-git-empty.png"
-            AltText="@Localizer["Shows the Git panel for a session without a Git worktree."]" />
+            AltText="@Localizer["Shows the built-in local environment in Settings with its connection status, environment MCP servers, and the Edit, Disable, and Remove actions."]" />
+        <ScreenshotCard Title="@Localizer["Add Environment"]"
+            ImageUrl="/images/Agents/agents-desktop-add-environment.png"
+            AltText="@Localizer["Shows the form to add a sample worker environment with an SSH host, user, and port."]" />
+        <ScreenshotCard Title="@Localizer["MCP Servers"]"
+            ImageUrl="/images/Agents/agents-desktop-mcp-servers.png"
+            AltText="@Localizer["Shows the global MCP servers page with the servers for all environments and the servers detected on each node."]" />
     </div>
 </div>
 
@@ -125,18 +108,8 @@
     <MudText>
         @Localizer["EventHorizon Agents Desktop is available for Windows. Download it now, pick a workspace, and start with the built-in Local environment!"]
     </MudText>
-    <div>
-        <a href="https://downloads.ehzgames.studio/download/agents-desktop/EventHorizon.Agents.Desktop.x64.appinstaller?utm_source=website&utm_medium=landing_page" target="_blank" download="EventHorizon.Agents.appinstaller">
-            <MudButton Variant="Variant.Filled" Color="Color.Primary">
-                @Localizer["Download on Windows (64-bit)"]
-            </MudButton>
-        </a>
-        <a href="https://downloads.ehzgames.studio/download/agents-desktop/EventHorizon.Agents.Desktop.x64.exe?utm_source=website&utm_medium=landing_page" target="_blank" download="EventHorizon.Agents.exe">
-            <MudButton Variant="Variant.Filled" Color="Color.Primary">
-                @Localizer["Download Installer (.exe, 64-bit)"]
-            </MudButton>
-        </a>
-    </div>
+    <DesktopDownloads AppInstallerUrl="@AppInstallerUrl"
+        SetupUrl="https://downloads.ehzgames.studio/download/agents-desktop/EventHorizon.Agents.Desktop.Setup.x64.exe?utm_source=website&amp;utm_medium=landing_page" />
 </div>
 
 <div class="section">
@@ -158,3 +131,8 @@
         </MudButton>
     </MudText>
 </div>
+</DesktopLanding>
+
+@code {
+    private const string AppInstallerUrl = "https://downloads.ehzgames.studio/download/agents-desktop/EventHorizon.Agents.Desktop.x64.appinstaller?utm_source=website&utm_medium=landing_page";
+}

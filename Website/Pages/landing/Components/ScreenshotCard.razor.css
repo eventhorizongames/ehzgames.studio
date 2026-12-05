@@ -1,0 +1,21 @@
+.screenshot-button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.screenshot-button ::deep img {
+    max-width: 100%;
+    height: auto;
+}
+
+.screenshot-button:focus-visible {
+    outline: 2px solid var(--mud-palette-primary);
+    outline-offset: 4px;
+}

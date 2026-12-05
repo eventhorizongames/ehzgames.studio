@@ -1,0 +1,71 @@
+@page "/landing/ai-bot"
+@using Website.Pages.landing.Components
+@attribute [Page]
+@attribute [PageMetadata(Title = "AI Bot", Order = -1)]
+@inherits PageMetadataBase
+
+<PageTitle>@Localizer["EventHorizon - AI Bot"]</PageTitle>
+
+<DesktopLanding>
+<MudText Typo="Typo.h1">@Localizer["AI Bot"]</MudText>
+<MudText>@Localizer["Bring voice sessions, text input, and AI tools together in one desktop workspace."]</MudText>
+<DesktopDownloads AppInstallerUrl="@AppInstallerUrl" />
+
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Core Features"]</MudText>
+    <div class="section core-features__grid">
+        <MudCard Outlined="true"><MudCardContent>
+            <MudText Typo="Typo.h4">@Localizer["Voice and Text"]</MudText>
+            <MudText>@Localizer["Choose a speech input source or start a text-only session. Select a model and use a configured voice for spoken replies."]</MudText>
+        </MudCardContent></MudCard>
+        <MudCard Outlined="true"><MudCardContent>
+            <MudText Typo="Typo.h4">@Localizer["Session History"]</MudText>
+            <MudText>@Localizer["Reopen past sessions to review messages, tool calls, and their results. The transcript also shows system events, timestamps, and turn outcomes."]</MudText>
+        </MudCardContent></MudCard>
+        <MudCard Outlined="true"><MudCardContent>
+            <MudText Typo="Typo.h4">@Localizer["Commands and Actions"]</MudText>
+            <MudText>@Localizer["Create and edit commands, trigger them from the command page, and inspect the inputs of registered actions before you run them."]</MudText>
+        </MudCardContent></MudCard>
+        <MudCard Outlined="true"><MudCardContent>
+            <MudText Typo="Typo.h4">@Localizer["Permissions"]</MudText>
+            <MudText>@Localizer["Choose which commands and actions the agent can access. Review the exact inputs of a pending request before you approve it once or deny it."]</MudText>
+        </MudCardContent></MudCard>
+        <MudCard Outlined="true"><MudCardContent>
+            <MudText Typo="Typo.h4">@Localizer["Integration Status"]</MudText>
+            <MudText>@Localizer["Check which speech services, tools, and targets are ready before you start a session."]</MudText>
+        </MudCardContent></MudCard>
+    </div>
+</div>
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Screenshots"]</MudText>
+    <MudText>@Localizer["These screenshots show the Windows desktop app in the Dark theme with sample data."]</MudText>
+    <div class="section screenshots__grid">
+        <ScreenshotCard Title="@Localizer["Session Dashboard"]"
+            ImageUrl="/images/AIBot/aibot-desktop-dashboard.png"
+            AltText="@Localizer["Shows the AI Bot dashboard with session state, input source, model route, speech output, the STT to GPT to TTS pipeline, and the approval queue."]" />
+        <ScreenshotCard Title="@Localizer["Integrations"]"
+            ImageUrl="/images/AIBot/aibot-desktop-integrations.png"
+            AltText="@Localizer["Shows the STT, GPT, and TTS integration cards. Each card is ready, registered, configured, and connected."]" />
+        <ScreenshotCard Title="@Localizer["Actions"]"
+            ImageUrl="/images/AIBot/aibot-desktop-actions.png"
+            AltText="@Localizer["Shows the built-in actions to stop speech, add a dashboard note, and speak text, with Run and Add exact allow controls."]" />
+        <ScreenshotCard Title="@Localizer["Command Builder"]"
+            ImageUrl="/images/AIBot/aibot-desktop-command-builder.png"
+            AltText="@Localizer["Shows the command editor with a name, a description, and one step that speaks a literal text value."]" />
+    </div>
+</div>
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Download EventHorizon AI Bot"]</MudText>
+    <MudText>@Localizer["Choose a local workspace in AI Bot Desktop. Configure your AI model and speech settings before starting a voice session."]</MudText>
+    <DesktopDownloads AppInstallerUrl="@AppInstallerUrl"
+        SetupUrl="https://downloads.ehzgames.studio/download/aibot-desktop/EventHorizon.AIBot.Desktop.Setup.x64.exe?utm_source=website&amp;utm_medium=landing_page" />
+</div>
+<div class="section">
+    <MudText Typo="Typo.h2">@Localizer["Need Support?"]</MudText>
+    <MudText><a href="mailto:mail@ehzgames.studio">@Localizer["Contact support"]</a></MudText>
+</div>
+</DesktopLanding>
+
+@code {
+    private const string AppInstallerUrl = "https://downloads.ehzgames.studio/download/aibot-desktop/EventHorizon.AIBot.Desktop.x64.appinstaller?utm_source=website&utm_medium=landing_page";
+}
